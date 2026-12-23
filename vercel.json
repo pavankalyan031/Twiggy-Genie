@@ -8,5 +8,9 @@
         "distDir": "dist"
       }
     }
+  ],
+  "routes": [
+    { "src": "/assets/(.+)", "dest": "/assets/$1" },
+    { "src": "/(.*)", "status": 200, "dest": "/index.html" }
   ]
 }
