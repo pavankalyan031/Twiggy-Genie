@@ -4,18 +4,19 @@
   "private": true,
   "description": "Twiggy Genie - order food from any AI assistant over MCP. Commerce API + MCP server + Genie React web agent.",
   "workspaces": [
-    "packages/*"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "npm run dev --workspace=packages/api",
-    "dev:web": "npm run dev --workspace=packages/web",
-    "seed": "node packages/api/dist/seed.js",
-    "eval": "node packages/api/dist/eval.js",
-    "build": "npm run build --workspace=packages/api && npm run build --workspace=packages/web",
-    "start": "npm run start --workspace=packages/api",
+    "dev:api": "npm run dev --workspace=backend",
+    "dev:web": "npm run dev --workspace=frontend",
+    "seed": "npm run seed --workspace=backend",
+    "eval": "npm run eval --workspace=backend",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "start": "npm run start --workspace=backend",
     "lint": "eslint . --ext .js",
-    "test": "node packages/api/dist/eval.js"
+    "test": "npm run eval --workspace=backend"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",

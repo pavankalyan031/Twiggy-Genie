@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const BASE = process.env.API_BASE || 'http://localhost:3001';
-const DATASET = path.join(process.cwd(), '..', '..', 'dataset', 'twiggy_genie_v1');
+const DATASET = path.join(process.cwd(), '..', 'dataset', 'twiggy_genie_v1');
 const intents = JSON.parse(fs.readFileSync(path.join(DATASET, 'intents.json'), 'utf8'));
 
 const DIET_ALLOWED = { veg: ['veg'], jain: ['veg'], nonveg: ['veg', 'egg', 'nonveg'], eggetarian: ['veg', 'egg'] };

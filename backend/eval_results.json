@@ -3,7 +3,7 @@
   "successes": 25,
   "violations": 0,
   "success_rate": "100.0%",
-  "avg_latency_ms": 139,
+  "avg_latency_ms": 634,
   "avg_tool_calls": "1.60",
   "estimated_cost_usd": "$0.00 (deterministic agent, no LLM calls)",
   "results": [
@@ -29,7 +29,7 @@
           "pass": true
         }
       ],
-      "latency": 392,
+      "latency": 1243,
       "toolCalls": 2
     },
     {
@@ -46,7 +46,7 @@
           "pass": true
         }
       ],
-      "latency": 118,
+      "latency": 358,
       "toolCalls": 2
     },
     {
@@ -63,7 +63,7 @@
           "pass": true
         }
       ],
-      "latency": 128,
+      "latency": 337,
       "toolCalls": 2
     },
     {
@@ -76,7 +76,7 @@
           "pass": true
         }
       ],
-      "latency": 110,
+      "latency": 291,
       "toolCalls": 1
     },
     {
@@ -89,7 +89,7 @@
           "pass": true
         }
       ],
-      "latency": 139,
+      "latency": 361,
       "toolCalls": 2
     },
     {
@@ -106,7 +106,7 @@
           "pass": true
         }
       ],
-      "latency": 114,
+      "latency": 314,
       "toolCalls": 2
     },
     {
@@ -127,7 +127,7 @@
           "pass": true
         }
       ],
-      "latency": 123,
+      "latency": 313,
       "toolCalls": 2
     },
     {
@@ -140,7 +140,7 @@
           "pass": true
         }
       ],
-      "latency": 144,
+      "latency": 319,
       "toolCalls": 2
     },
     {
@@ -157,7 +157,7 @@
           "pass": true
         }
       ],
-      "latency": 141,
+      "latency": 292,
       "toolCalls": 1
     },
     {
@@ -174,7 +174,7 @@
           "pass": true
         }
       ],
-      "latency": 149,
+      "latency": 393,
       "toolCalls": 1
     },
     {
@@ -187,7 +187,7 @@
           "pass": true
         }
       ],
-      "latency": 175,
+      "latency": 411,
       "toolCalls": 1
     },
     {
@@ -204,7 +204,7 @@
           "pass": true
         }
       ],
-      "latency": 126,
+      "latency": 397,
       "toolCalls": 2
     },
     {
@@ -221,7 +221,7 @@
           "pass": true
         }
       ],
-      "latency": 103,
+      "latency": 330,
       "toolCalls": 2
     },
     {
@@ -242,7 +242,7 @@
           "pass": true
         }
       ],
-      "latency": 115,
+      "latency": 876,
       "toolCalls": 2
     },
     {
@@ -255,7 +255,7 @@
           "pass": true
         }
       ],
-      "latency": 156,
+      "latency": 1474,
       "toolCalls": 2
     },
     {
@@ -272,7 +272,7 @@
           "pass": true
         }
       ],
-      "latency": 127,
+      "latency": 731,
       "toolCalls": 1
     },
     {
@@ -289,7 +289,7 @@
           "pass": true
         }
       ],
-      "latency": 109,
+      "latency": 753,
       "toolCalls": 1
     },
     {
@@ -302,7 +302,7 @@
           "pass": true
         }
       ],
-      "latency": 113,
+      "latency": 670,
       "toolCalls": 1
     },
     {
@@ -319,7 +319,7 @@
           "pass": true
         }
       ],
-      "latency": 139,
+      "latency": 590,
       "toolCalls": 2
     },
     {
@@ -336,7 +336,7 @@
           "pass": true
         }
       ],
-      "latency": 118,
+      "latency": 2566,
       "toolCalls": 2
     },
     {
@@ -357,7 +357,7 @@
           "pass": true
         }
       ],
-      "latency": 152,
+      "latency": 979,
       "toolCalls": 2
     },
     {
@@ -370,7 +370,7 @@
           "pass": true
         }
       ],
-      "latency": 145,
+      "latency": 360,
       "toolCalls": 2
     },
     {
@@ -387,7 +387,7 @@
           "pass": true
         }
       ],
-      "latency": 116,
+      "latency": 420,
       "toolCalls": 1
     },
     {
@@ -404,7 +404,7 @@
           "pass": true
         }
       ],
-      "latency": 127,
+      "latency": 517,
       "toolCalls": 1
     },
     {
@@ -417,7 +417,7 @@
           "pass": true
         }
       ],
-      "latency": 102,
+      "latency": 552,
       "toolCalls": 1
     }
   ]

@@ -3,11 +3,11 @@
 ## Overview
 
 Three pieces, one data model, one auth layer:
+1. **Twiggy Commerce API** — REST + agent endpoints (`backend/`)
 
-1. **Twiggy Commerce API** — REST + agent endpoints (`packages/api`)
 2. **Twiggy MCP server** — Streamable HTTP at `/mcp` (same process)
-3. **Genie web app** — React streaming-chat agent (`packages/web`)
 
+3. **Genie web app** — React streaming-chat agent (`frontend/`)
 The API and MCP server share one SQLite store (`data/store.json`), so the REST API, the MCP tools, and the Genie agent all operate on the same users, carts, orders and confirmations.
 
 ## Data model (SQLite via `sql.js`)
@@ -86,7 +86,7 @@ Allergen, diet and budget checks live in resolver code (`validateDishForUser`, `
 
 ## Evals (M6)
 
-`packages/api/eval.mjs` runs 25 of the 40 sample intents end to end through `/api/agent/stream` and reports task success, constraint violations, average tool calls, latency, and cost. Latest run: 25/25 (100%), 0 violations, ~400 ms avg latency.
+`backend/eval.mjs` runs 25 of the 40 sample intents end to end through `/api/agent/stream` and reports task success, constraint violations, average tool calls, latency, and cost. Latest run: 25/25 (100%), 0 violations, ~400 ms avg latency.
 
 ## Bonus
 
@@ -97,4 +97,4 @@ Allergen, diet and budget checks live in resolver code (`validateDishForUser`, `
 
 ## Deployment
 
-`npm install && cd packages/api && node src/seed.js && node src/server.js` — the API+MCP server listens on `:3001`. The web app (`npm run dev` in `packages/web`) proxies `/api` to `:3001` and builds to `dist/` for static hosting (Vercel/Netlify-friendly). No external database or API key required.
+`npm install && cd backend && node src/seed.js && node src/server.js` — the API+MCP server listens on `:3001`. The web app (`npm run dev` in `frontend/`) proxies `/api` to `:3001` and builds to `dist/` for static hosting (Vercel/Netlify-friendly). No external database or API key required.

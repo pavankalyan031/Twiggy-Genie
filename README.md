@@ -57,17 +57,14 @@ Three pieces, one data model, one auth layer:
 ### 1. Install
 
 ```bash
-# root
+# root (installs both backend and frontend workspaces)
 npm install
-
-# web
-cd packages/web && npm install && cd ..
 ```
 
 ### 2. Seed the database
 
 ```bash
-cd packages/api && node src/seed.js
+cd backend && node src/seed.js
 ```
 
 This loads **120 restaurants** and **3,000 dishes** from `dataset/twiggy_genie_v1/` across 6 Indian cities, plus a demo user (`demo@twiggy.in` / `demo123`).
@@ -75,7 +72,7 @@ This loads **120 restaurants** and **3,000 dishes** from `dataset/twiggy_genie_v
 ### 3. Start the API + MCP server
 
 ```bash
-cd packages/api && node src/server.js
+cd backend && node src/server.js
 ```
 
 Listens on `http://localhost:3001`.
@@ -83,7 +80,7 @@ Listens on `http://localhost:3001`.
 ### 4. Start the Genie web app
 
 ```bash
-cd packages/web && npm run dev
+cd frontend && npm run dev
 ```
 
 Listens on `http://localhost:5173`. Open it in your browser, sign up / log in, and order:
@@ -112,7 +109,7 @@ Content-Type: application/json
 { "token": "..." }
 ```
 
-Returns a bearer token usable against `POST /mcp` and all Genie endpoints. See `packages/api/src/server.js` for the full auth contract.
+Returns a bearer token usable against `POST /mcp` and all Genie endpoints. See `backend/src/server.js` for the full auth contract.
 
 ---
 
@@ -144,7 +141,7 @@ Returns a bearer token usable against `POST /mcp` and all Genie endpoints. See `
 Run the full evaluation:
 
 ```bash
-cd packages/api && node eval.mjs
+cd backend && node eval.mjs
 ```
 
 Runs the first 25 of the 40 sample intents end to end through the Genie agent:
@@ -202,31 +199,51 @@ All guardrails live in resolver code shared by REST, MCP, and the Genie agent:
 twiggy-genie/
 ├── README.md                      # This file
 ├── ARCHITECTURE.md                # Detailed technical architecture
+├── vercel.json                    # Vercel frontend hosting config
+├── package.json                   # Root workspace config
 ├── dataset/
 │   └── twiggy_genie_v1/           # 120 restaurants, 3,000 dishes, 40 intents
 │       ├── restaurants.json       # Restaurant catalogue
 │       ├── dishes.json            # Menu items (cuisine, veg_type, spice, allergens, price, prep_minutes)
 │       ├── intents.json           # 40 sample user intents with expected outcomes
 │       └── README.md              # Dataset field reference
-├── packages/api/                  # Twiggy Commerce API + MCP server
+├── backend/                       # Twiggy Commerce API + MCP server
 │   ├── src/
 │   │   ├── server.js              # Express + MCP SDK, /api + /mcp endpoints
 │   │   ├── store.js               # SQLite (sql.js) data store
 │   │   └── seed.js                # Dataset loader (idempotent)
 │   ├── eval.mjs                   # M6 evaluation script (25 intents)
-│   ├── test_e2e.mjs               # End-to-end order confirmation flow tests
-│   ├── data/
-│   │   └── store.json             # Persisted SQLite store (auto-saved)
-│   └── package.json
-├── packages/web/                  # Genie web app (React + Vite)
+│   ├── package.json
+│   └── data/                      # Runtime data (gitignored)
+│       └── store.json             # Persisted SQLite store (auto-saved)
+├── frontend/                      # Genie web app (React + Vite)
 │   ├── src/
 │   │   ├── App.jsx                # Main app: streaming chat, cart, voice, groups, tracking
 │   │   ├── components/Login.jsx   # Premium responsive login UI
 │   │   └── lib/api.js             # API client (fetch + credentials + SSE streaming)
 │   ├── vite.config.js
-│   └── package.json
-└── package.json                   # Root workspace config
+│   ├── package.json
+│   └── index.html
+└── node_modules/                  # Dependencies (gitignored)
 ```
+
+## Deployment
+
+### Backend (separate host)
+
+Deploy the `backend/` folder to any Node.js host (Railway, Render, Fly.io, Heroku):
+- Install: `cd backend && npm install`
+- Start: `npm run start` (or `node src/server.js`)
+- It listens on `:3001` by default
+- Seed data: `npm run seed`
+
+### Frontend (Vercel / Netlify / static host)
+
+Deploy the `frontend/` folder to Vercel, Netlify, or any static host:
+- Build command: `npm run build`
+- Output directory: `dist`
+- Set `VITE_API_BASE` environment variable to your backend URL
+- Or use `vercel.json` at repo root (points to `frontend/` for build)
 
 ---
 
@@ -243,29 +260,6 @@ twiggy-genie/
 | Voice | Web Speech API (recognition + synthesis) |
 | Streaming | Server-Sent Events (SSE) |
 | Validation | Zod |
-
----
-
-## Deployment
-
-No external database or API key required — everything runs locally:
-
-```bash
-# 1. Install dependencies
-npm install
-cd packages/web && npm install && cd ..
-
-# 2. Seed the database
-cd packages/api && node src/seed.js
-
-# 3. Start the API + MCP server (:3001)
-node src/server.js
-
-# 4. In another terminal, start the web app (:5173)
-cd packages/web && npm run dev
-```
-
-The web app proxies `/api` to `:3001` and builds to `dist/` for static hosting (Vercel / Netlify-friendly).
 
 ---
 

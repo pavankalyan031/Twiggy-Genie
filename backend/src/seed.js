@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import { insert, genId, hashPassword, count } from './store.js';
 
-const DATASET = path.join(process.cwd(), '..', '..', 'dataset', 'twiggy_genie_v1');
+const DATASET = path.join(process.cwd(), '..', 'dataset', 'twiggy_genie_v1');
 function load(name) { return JSON.parse(fs.readFileSync(path.join(DATASET, name), 'utf8')); }
 
 function seed() {
