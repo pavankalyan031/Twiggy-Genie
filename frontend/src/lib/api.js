@@ -1,4 +1,4 @@
-export const API_BASE = import.meta.env.DEV ? 'http://localhost:3001' : '';
+export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:3001' : '');
 
 function headers(token) {
   const h = { 'Content-Type': 'application/json' };
